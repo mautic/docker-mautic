@@ -69,6 +69,10 @@ services:
     volumes: *mautic-volumes
     environment:
       - DOCKER_MAUTIC_ROLE=mautic_cron
+    # The cron role ends in a pipeline (cron -f | tail), so an init is needed for
+    # docker stop to end it at once instead of waiting out the grace period.
+    init: true
+    stop_signal: SIGTERM
     env_file:
       - .mautic_env
     depends_on:
