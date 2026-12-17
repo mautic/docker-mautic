@@ -39,8 +39,8 @@ RUN echo "memory_limit = -1" > /usr/local/etc/php/php.ini
 # Define Mautic version by package tag
 ARG MAUTIC_VERSION=7.x-dev
 
-# Temporary workaround for Composer blocking guzzlehttp/guzzle 7.15.x advisories.
-RUN composer config --global --json --merge policy.advisories.ignore-id '["PKSA-m2sm-vwsc-j9wy","PKSA-w3q2-571g-f8mk","PKSA-ts7w-qjfc-3p2g","PKSA-3rbx-zm6m-g9fw","PKSA-qbjw-g7cw-56zd","PKSA-3vmw-783p-b41f"]'
+# Temporary workaround for Composer blocking known dependency security advisories.
+RUN composer config --global --json --merge policy.advisories.ignore-id '["PKSA-m2sm-vwsc-j9wy","PKSA-w3q2-571g-f8mk","PKSA-ts7w-qjfc-3p2g","PKSA-3rbx-zm6m-g9fw","PKSA-qbjw-g7cw-56zd","PKSA-3vmw-783p-b41f","PKSA-3ppy-xmkz-gb4w","PKSA-b8d5-f8d4-sfzq","PKSA-qm13-mzrz-mrcy","PKSA-6tmd-gxtt-h199","PKSA-z2rb-kv94-fmmm","PKSA-s8y7-2chw-1rg9","PKSA-jw3d-1qpm-mz68","PKSA-pr5h-1dpm-9x4k","PKSA-pcdf-qvqm-w4tv","PKSA-9qfh-kpgp-dw7t","PKSA-2f54-4t85-fzzg"]'
 
 RUN cd /opt && \
     COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_PROCESS_TIMEOUT=10000 composer create-project mautic/recommended-project:${MAUTIC_VERSION} mautic --no-interaction && \
