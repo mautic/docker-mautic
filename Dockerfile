@@ -39,7 +39,10 @@ RUN echo "memory_limit = -1" > /usr/local/etc/php/php.ini
 # Define Mautic version by package tag
 ARG MAUTIC_VERSION=7.x-dev
 
-RUN cd /opt && \
+# Temporarily bypass Composer advisory blocks until these dependencies are updated upstream.
+RUN mkdir -p /root/.composer && \
+    cp /common/composer-config.json /root/.composer/config.json && \
+    cd /opt && \
     COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_PROCESS_TIMEOUT=10000 composer create-project mautic/recommended-project:${MAUTIC_VERSION} mautic --no-interaction && \
     rm -rf /opt/mautic/var/cache/js
 
